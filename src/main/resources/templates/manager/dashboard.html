@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="my">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Assignment</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+Myanmar:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+
+<body data-page="dashboard">
+    <div class="app-shell">
+        <aside class="sidebar" id="sidebar"><a class="brand sidebar-brand" th:href="@{/manager}"><span
+                    class="brand-mark">P</span><span>Manager Page</span></a>
+            <nav class="main-nav"><a class="nav-item active" th:href="@{/manager}"><span class="nav-icon">▦</span>
+                    Overview</a>
+                <form th:action="@{/logout}" method="post">
+                    <button type="submit" id="signOut">
+                        Sign out <span>↗</span>
+                    </button>
+                </form>
+            </nav>
+        </aside>
+        <main class="main-area">
+            <div class="page-wrap">
+                <section>
+                    <div class="content-grid">
+                        <section class="panel employee-panel">
+                            <div class="panel-heading">
+
+                                <h2>Department List</h2>
+
+                            </div>
+                            <div class="table-scroll">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>No</th>
+                                            <th>Name</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr th:each="e ,row :${departments}">
+                                            <td th:text="${row.count}"></td>
+                                            <td th:text="${e.dept_name}"></td>
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <div id="recentEmpty" class="empty-state hidden"><a class="button button-secondary"
+                                    th:href="@{/employee/add}">Add Employee →</a>
+                            </div>
+                        </section>
+                        <section class="panel employee-panel">
+                            <div class="panel-heading">
+                                <div>
+                                    <h2>Employee and Department</h2>
+                                </div>
+                            </div>
+                            <div class="table-scroll">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>No</th>
+                                            <th>Name</th>
+                                            <th>Email</th>
+                                            <th>Role</th>
+                                            <th>Department name</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr th:each="e ,row :${employeeWithDept}">
+                                            <td th:text="${row.count}"></td>
+                                            <td th:text="${e.name}"></td>
+                                            <td th:text="${e.email}"></td>
+                                            <td th:text="${e.role}"></td>
+                                            <td th:text="${e.dept_name}"></td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </section>
+                    </div>
+                    <footer class="footer"><span>© 2025 PeopleDesk</span><span>Made for happier teams ✦</span></footer>
+                </section>
+            </div>
+        </main>
+    </div>
+</body>
+
+</html>

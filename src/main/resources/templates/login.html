@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Assignment</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+Myanmar:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+
+<body data-page="login">
+    <main class="auth-screen">
+        <section class="auth-art">
+            <div class="brand brand-light"><span class="brand-mark">P</span><span>Employee Desk</span></div>
+
+        </section>
+        <section class="auth-panel">
+            <div class="auth-card">
+                
+                <header class="auth-heading">
+                    <h2 id="authTitle">Welcome</h2>
+                </header>
+                <form id="authForm" th:action="@{/login}" method="post"><label class="field">Email<input id="authEmail"
+                            type="email" name="email" placeholder="you@company.com" required></label><label
+                        class="field">Password<input id="authPassword" type="password" name="password" placeholder="At least 6 chars"
+                            minlength="6" required></label>
+                    <div id="authError" class="form-error" role="alert"
+                         th:if="${param.error}">Invalid email or password</div>
+                    <div class="form-error" role="status" th:if="${param.logout}">Already Logout</div>
+                    <button id="authSubmit"
+                        class="button button-primary button-wide" type="submit">Login →</button>
+                </form>
+                <p class="auth-switch"><span id="authSwitchText">Have an already account?</span> <a id="authSwitch"
+                        th:href="@{/signup}">Sign Up</a></p>
+            </div>
+        </section>
+    </main>
+</body>
+
+</html>

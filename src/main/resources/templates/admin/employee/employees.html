@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Assignment</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+Myanmar:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+
+<body data-page="employees">
+    <div class="app-shell">
+        <aside class="sidebar" id="sidebar"><a class="brand sidebar-brand" th:href="@{/}"><span
+                    class="brand-mark">P</span><span>Employee Page</span></a>
+            <nav class="main-nav"><a class="nav-item active" th:href="@{/admin}"><span class="nav-icon">▦</span>
+                    Overview</a><a class="nav-item" th:href="@{/employee}"><span class="nav-icon">♙</span> Employee
+                </a>
+                <form th:action="@{/logout}" method="post">
+                    <button type="submit" id="signOut">
+                        Sign out <span>↗</span>
+                    </button>
+                </form>
+            </nav>
+            <div class="sidebar-bottom">
+                <div class="help-card">
+                    <div class="help-icon">
+                        <a th:href="@{/employee/add}">Add Employee →</a>
+                    </div>
+                </div>
+
+            </div>
+        </aside>
+        <main class="main-area">
+            <div class="page-wrap">
+                <div class="page-title-row">
+                    <div>
+
+                        <h1>Employees</h1>
+                    
+                    </div><a th:href="@{/employee/add}" class="button button-primary">＋
+                        Add Employee</a>
+                </div>
+                <section class="panel directory-panel">
+                    <div class="table-scroll">
+                        <table class="directory-table">
+                            <thead>
+                                <tr>
+                                    <th>NO</th>
+                                    <th>Name</th>
+                                    <th>Email</th>
+                                    <th>Role</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr th:each="e ,row :${employees}">
+                                    <td th:text="${row.count}"></td>
+                                    <td th:text="${e.name}"></td>
+                                    <td th:text="${e.email}"></td>
+                                    <td th:text="${e.role}"></td>
+                                    <td class="table-actions">
+                                        <a class="button button-secondary table-action"
+                                           th:href="@{/employee/{id}/edit(id=${e.id})}">Edit</a>
+                                        <form th:action="@{/employee/{id}/delete(id=${e.id})}"
+                                              method="post"
+                                              onsubmit="return confirm('ဒီဝန်ထမ်းကို ဖျက်မလား?');">
+                                            <button type="submit" class="button button-danger table-action">Delete</button>
+                                        </form>
+                                    </td>
+                                </tr>
+                                <tr th:if="${#lists.isEmpty(employees)}">
+                                    <td colspan="5" class="empty-state">ဝန်ထမ်းစာရင်း မရှိသေးပါ။</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                </section>
+                <footer class="footer"><span>© 2025 PeopleDesk</span><span>Made for happier teams ✦</span></footer>
+            </div>
+        </main>
+    </div>
+
+    <div id="toast" class="toast" role="status"></div>
+</body>
+
+</html>

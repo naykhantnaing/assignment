@@ -1,0 +1,14 @@
+# Maven / compiled files
+target/
+*.class
+
+# Logs
+*.log
+
+# IDE files
+.idea/
+*.iml
+.vscode/
+.settings/
+.project
+.classpath

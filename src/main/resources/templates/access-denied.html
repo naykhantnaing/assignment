@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Access denied</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+<main class="auth-panel" style="min-height:100vh;">
+    <section class="auth-card">
+        <header class="auth-heading">
+            <span class="eyebrow">403 FORBIDDEN</span>
+            <h2>NOt Access</h2>
+            <p>ဒီစာမျက်နှာကို သင့်အကောင့်အတွက် ခွင့်ပြုထားခြင်းမရှိပါ။</p>
+        </header>
+        <a th:href="@{/login}" class="button button-primary button-wide">Login</a>
+    </section>
+</main>
+</body>
+</html>
